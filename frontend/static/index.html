@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManzaiTTS - 漫才音声生成</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🎤 ManzaiTTS</h1>
+            <p class="subtitle">Gemini 2.5 Pro TTS による漫才音声生成</p>
+        </header>
+
+        <main class="main">
+            <!-- 台本入力エリア -->
+            <section class="section script-section">
+                <h2>📝 漫才台本</h2>
+                <textarea id="script-input" class="script-input" placeholder="ここに漫才台本を貼り付けてください...
+
+例:
+**A:** どうもー、よろしくお願いしますー。
+**B:** お願いしますー。
+**A:** あのさ、友達にイベント会社で働いてるやついるのよ。
+**B:** いいじゃん、華やかで。"></textarea>
+
+                <div class="script-actions">
+                    <button id="preview-btn" class="btn btn-secondary">プレビュー</button>
+                    <span id="line-count" class="line-count"></span>
+                </div>
+            </section>
+
+            <!-- ボイス設定 -->
+            <section class="section voice-section">
+                <h2>🎙 ボイス設定</h2>
+                <div class="voice-grid">
+                    <div class="voice-card">
+                        <label for="tsukkomi-voice">ツッコミ（A）</label>
+                        <select id="tsukkomi-voice" class="voice-select">
+                            <!-- 動的に追加 -->
+                        </select>
+                        <p class="voice-desc" id="tsukkomi-desc"></p>
+                    </div>
+                    <div class="voice-card">
+                        <label for="boke-voice">ボケ（B）</label>
+                        <select id="boke-voice" class="voice-select">
+                            <!-- 動的に追加 -->
+                        </select>
+                        <p class="voice-desc" id="boke-desc"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生成ボタン -->
+            <section class="section generate-section">
+                <button id="generate-btn" class="btn btn-primary btn-large">
+                    🎬 音声を生成
+                </button>
+            </section>
+
+            <!-- 結果表示 -->
+            <section id="result-section" class="section result-section hidden">
+                <h2>✨ 生成結果</h2>
+                <div class="result-card">
+                    <div class="result-info">
+                        <p><strong>タイトル:</strong> <span id="result-title"></span></p>
+                        <p><strong>セリフ数:</strong> <span id="result-lines"></span></p>
+                        <p><strong>長さ:</strong> <span id="result-duration"></span>秒</p>
+                    </div>
+                    <div class="result-actions">
+                        <a id="download-wav" class="btn btn-success" download>📥 WAV ダウンロード</a>
+                        <a id="download-mp3" class="btn btn-success" download>📥 MP3 ダウンロード</a>
+                    </div>
+                    <div class="audio-player">
+                        <audio id="audio-preview" controls></audio>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ステータス表示 -->
+            <div id="status-overlay" class="status-overlay hidden">
+                <div class="status-content">
+                    <div class="spinner"></div>
+                    <p id="status-message">生成中...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Gemini 2.5 Pro TTS</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
